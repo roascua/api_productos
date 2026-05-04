@@ -1,0 +1,23 @@
+<?php
+
+use App\Http\Controllers\CategoriaController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductoController;
+
+
+Route::get('/saludo', function (Request $request) {
+    return response()->json(['mensaje' => 'Hola Mundo']);
+});
+
+Route::get('/categorias', [CategoriaController::class, 'index']);
+Route::post('/categorias', [CategoriaController::class, 'store']);
+Route::put('/categorias/{id}', [CategoriaController::class, 'update']);
+Route::get('/categorias/{id}', [CategoriaController::class, 'show']);
+Route::delete('/categorias/{id}', [CategoriaController::class, 'destroy']);
+
+Route::post('/productos', [ProductoController::class, 'store']);
+Route::put('/productos/{id}', [ProductoController::class, 'update']);
+Route::delete('/productos/{id}', [ProductoController::class, 'destroy']);
+Route::get('/productos', [ProductoController::class, 'index']);
+Route::get('/productos/{id}', [ProductoController::class, 'show']);
